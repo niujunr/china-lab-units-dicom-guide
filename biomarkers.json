@@ -1,0 +1,23 @@
+[
+  {"key": "glucose", "name": "Fasting Glucose", "si_unit": "mmol/L", "us_unit": "mg/dL", "si_to_us_factor": 18.018},
+  {"key": "total_cholesterol", "name": "Total Cholesterol", "si_unit": "mmol/L", "us_unit": "mg/dL", "si_to_us_factor": 38.67},
+  {"key": "ldl", "name": "LDL Cholesterol", "si_unit": "mmol/L", "us_unit": "mg/dL", "si_to_us_factor": 38.67},
+  {"key": "hdl", "name": "HDL Cholesterol", "si_unit": "mmol/L", "us_unit": "mg/dL", "si_to_us_factor": 38.67},
+  {"key": "triglycerides", "name": "Triglycerides", "si_unit": "mmol/L", "us_unit": "mg/dL", "si_to_us_factor": 88.57},
+  {"key": "creatinine", "name": "Serum Creatinine", "si_unit": "μmol/L", "us_unit": "mg/dL", "si_to_us_factor": 0.0113122},
+  {"key": "urea", "name": "Blood Urea Nitrogen (Urea)", "si_unit": "mmol/L", "us_unit": "mg/dL", "si_to_us_factor": 2.801},
+  {"key": "uric_acid", "name": "Uric Acid", "si_unit": "μmol/L", "us_unit": "mg/dL", "si_to_us_factor": 0.0168124},
+  {"key": "bilirubin", "name": "Total / Direct Bilirubin", "si_unit": "μmol/L", "us_unit": "mg/dL", "si_to_us_factor": 0.0584795},
+  {"key": "calcium", "name": "Calcium", "si_unit": "mmol/L", "us_unit": "mg/dL", "si_to_us_factor": 4.008},
+  {"key": "hemoglobin", "name": "Hemoglobin", "si_unit": "g/L", "us_unit": "g/dL", "si_to_us_factor": 0.1},
+  {"key": "albumin", "name": "Albumin", "si_unit": "g/L", "us_unit": "g/dL", "si_to_us_factor": 0.1},
+  {"key": "total_protein", "name": "Total Protein", "si_unit": "g/L", "us_unit": "g/dL", "si_to_us_factor": 0.1},
+  {"key": "vitamin_d", "name": "Vitamin D (25-OH)", "si_unit": "nmol/L", "us_unit": "ng/mL", "si_to_us_factor": 0.400641},
+  {"key": "iron", "name": "Serum Iron", "si_unit": "μmol/L", "us_unit": "μg/dL", "si_to_us_factor": 5.585},
+  {"key": "magnesium", "name": "Magnesium", "si_unit": "mmol/L", "us_unit": "mg/dL", "si_to_us_factor": 2.431},
+  {"key": "phosphorus", "name": "Phosphorus", "si_unit": "mmol/L", "us_unit": "mg/dL", "si_to_us_factor": 3.097},
+  {"key": "testosterone", "name": "Total Testosterone", "si_unit": "nmol/L", "us_unit": "ng/dL", "si_to_us_factor": 28.84},
+  {"key": "cortisol", "name": "Cortisol", "si_unit": "nmol/L", "us_unit": "μg/dL", "si_to_us_factor": 0.036245},
+  {"key": "free_t4", "name": "Free T4", "si_unit": "pmol/L", "us_unit": "ng/dL", "si_to_us_factor": 0.0777001},
+  {"key": "insulin", "name": "Fasting Insulin", "si_unit": "pmol/L", "us_unit": "μIU/mL", "si_to_us_factor": 0.143988}
+]
