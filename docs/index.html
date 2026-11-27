@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>China Hospital Lab Unit Converter (SI mmol/L to US mg/dL) &amp; DICOM Checklist · SinoClinical Open Resource</title>
+  <meta name="description" content="Free online converter for Chinese hospital SI laboratory results (mmol/L, μmol/L, g/L) to US conventional units (mg/dL, g/dL), plus uncompressed DICOM MRI/CT export and US IRS Pub 502 checklists."/>
+  <link rel="canonical" href="https://niujunr.github.io/china-lab-units-dicom-guide/"/>
+  <style>
+    :root { --bg:#faf9f4; --panel:#f1efe6; --ink:#141413; --muted:#5a5954; --forest:#132A22; --rule:rgba(20,20,19,.14); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif; }
+    header { background:var(--forest); color:#faf9f4; padding:2.2rem 1.25rem; }
+    .wrap { max-width:920px; margin:0 auto; padding:0 1.25rem; }
+    header h1 { margin:0.4rem 0 0.7rem; font-size:clamp(1.65rem,3.6vw,2.45rem); line-height:1.15; letter-spacing:-0.025em; }
+    header p { margin:0; max-width:65ch; opacity:.9; font-size:1.02rem; }
+    .kicker { font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; opacity:.75; font-weight:600; }
+    main { padding:2.2rem 0 3.5rem; }
+    .card { background:#fff; border:1px solid var(--rule); border-radius:12px; padding:1.5rem; margin-bottom:1.8rem; }
+    .grid { display:grid; grid-template-columns:1.3fr 1fr auto; gap:0.85rem; align-items:end; }
+    label { display:block; font-size:.82rem; font-weight:600; color:var(--muted); margin-bottom:.3rem; }
+    select, input { width:100%; padding:.68rem .8rem; border:1px solid var(--rule); border-radius:8px; font:inherit; background:var(--bg); color:var(--ink); }
+    button { padding:.7rem 1.15rem; border:0; border-radius:8px; background:var(--forest); color:#faf9f4; font:600 .94rem/1 inherit; cursor:pointer; white-space:nowrap; }
+    button:hover { opacity:.92; }
+    .result-box { margin-top:1.2rem; padding:1.15rem 1.25rem; background:var(--panel); border-left:3px solid var(--forest); border-radius:8px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; align-items:center; }
+    .result-main { font-size:1.35rem; font-weight:650; letter-spacing:-0.02em; }
+    .result-sub { font-size:.88rem; color:var(--muted); }
+    h2 { font-size:1.35rem; letter-spacing:-0.02em; margin:2rem 0 .85rem; }
+    table { width:100%; border-collapse:collapse; font-size:.92rem; background:#fff; border:1px solid var(--rule); border-radius:10px; overflow:hidden; }
+    th, td { padding:.7rem .85rem; border-bottom:1px solid var(--rule); text-align:left; }
+    th { background:var(--panel); font-weight:600; }
+    tr:last-child td { border-bottom:0; }
+    .links-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; margin-top:1rem; }
+    .link-card { display:block; padding:1rem 1.15rem; border:1px solid var(--rule); border-radius:10px; background:#fff; text-decoration:none; color:var(--ink); }
+    .link-card:hover { border-color:var(--forest); }
+    .link-card strong { display:block; margin-bottom:.25rem; }
+    .link-card span { font-size:.88rem; color:var(--muted); }
+    footer { border-top:1px solid var(--rule); padding:1.8rem 0; font-size:.88rem; color:var(--muted); }
+    footer a { color:var(--forest); font-weight:600; }
+    @media (max-width:700px) { .grid, .links-grid { grid-template-columns:1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "China Hospital Lab Unit Converter (SI to US Conventional)",
+    "url": "https://niujunr.github.io/china-lab-units-dicom-guide/",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free open-source converter between Chinese hospital SI laboratory units (mmol/L, μmol/L, g/L) and US conventional units (mg/dL, g/dL), maintained by SinoClinical.",
+    "author": { "@type": "Organization", "name": "SinoClinical", "url": "https://sinoclinical.org/" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="kicker">Open-Source Clinical Continuity Utility · MIT License</div>
+      <h1>Chinese Hospital Lab Unit Converter (SI ↔ US) &amp; DICOM Export Checklist</h1>
+      <p>Instantly convert Chinese hospital SI blood values (<code>mmol/L</code>, <code>μmol/L</code>, <code>g/L</code>) into US conventional units (<code>mg/dL</code>, <code>g/dL</code>) for Quest/LabCorp comparison. Maintained by <a href="https://sinoclinical.org/" style="color:#faf9f4;text-decoration:underline;">SinoClinical</a>.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" aria-label="Interactive lab unit converter">
+      <div class="grid">
+        <div>
+          <label for="biomarker">Biomarker</label>
+          <select id="biomarker"></select>
+        </div>
+        <div>
+          <label for="val" id="val-label">Value (SI unit)</label>
+          <input id="val" type="number" step="any" value="4.92"/>
+        </div>
+        <div>
+          <button id="swap" type="button">Swap SI ↔ US</button>
+        </div>
+      </div>
+      <div class="result-box" aria-live="polite">
+        <div>
+          <div class="result-main" id="res-main">4.92 mmol/L = 88.65 mg/dL</div>
+          <div class="result-sub" id="res-sub">Fasting Glucose · Formula: SI × 18.018</div>
+        </div>
+        <div class="result-sub">Informational reference only — always interpret alongside your hospital's assay reference interval.</div>
+      </div>
+    </section>
+
+    <h2>Full 21-Biomarker SI ↔ US Reference Table</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>Biomarker</th><th>China Hospital (SI)</th><th>US Conventional</th><th>SI → US Factor</th><th>Example</th></tr>
+        </thead>
+        <tbody id="ref-rows"></tbody>
+      </table>
+    </div>
+
+    <h2>Complete English Guides for Hospital Visits in China</h2>
+    <div class="links-grid">
+      <a class="link-card" href="https://sinoclinical.org/guides/export-dicom-mri-ct-chinese-hospitals/">
+        <strong>Exporting Original DICOM MRI/CT Scans from China →</strong>
+        <span>Avoid expiring WeChat QR links and secure uncompressed .dcm series for US/UK/Canadian doctors.</span>
+      </a>
+      <a class="link-card" href="https://sinoclinical.org/guides/us-hsa-fsa-china-medical-checkup/">
+        <strong>US HSA &amp; FSA Reimbursement Guide (IRS Pub 502) →</strong>
+        <span>Exact 6 itemized English superbill fields US custodians require for foreign diagnostic exams.</span>
+      </a>
+      <a class="link-card" href="https://sinoclinical.org/guides/china-vs-us-uk-canada-mri-endoscopy-cost/">
+        <strong>2026 China vs. US, UK, Canada &amp; Singapore Cost Index →</strong>
+        <span>3.0T MRI, cardiac CT, and sedated GI endoscopy prices and waitlists side by side.</span>
+      </a>
+      <a class="link-card" href="https://sinoclinical.org/guides/shanghai-jiahui-vs-united-family-vs-huashan-ruijin/">
+        <strong>Shanghai &amp; Beijing Hospital Comparisons →</strong>
+        <span>Jiahui &amp; United Family vs. Huashan, Ruijin, Zhongshan, PUMCH &amp; Fuwai international wings.</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Open-source repository: <a href="https://github.com/niujunr/china-lab-units-dicom-guide">github.com/niujunr/china-lab-units-dicom-guide</a> ·
+      Dual-unit report sample: <a href="https://sinoclinical.org/sample-report/">sinoclinical.org/sample-report</a> ·
+      Independent non-clinical hospital coordination: <a href="https://sinoclinical.org/">SinoClinical</a>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = [
+      {key:"glucose",name:"Fasting Glucose",si:"mmol/L",us:"mg/dL",f:18.018,ex:4.92},
+      {key:"total_cholesterol",name:"Total Cholesterol",si:"mmol/L",us:"mg/dL",f:38.67,ex:4.80},
+      {key:"ldl",name:"LDL Cholesterol",si:"mmol/L",us:"mg/dL",f:38.67,ex:2.65},
+      {key:"hdl",name:"HDL Cholesterol",si:"mmol/L",us:"mg/dL",f:38.67,ex:1.55},
+      {key:"triglycerides",name:"Triglycerides",si:"mmol/L",us:"mg/dL",f:88.57,ex:1.10},
+      {key:"creatinine",name:"Serum Creatinine",si:"μmol/L",us:"mg/dL",f:0.0113122,ex:74},
+      {key:"urea",name:"Blood Urea Nitrogen (Urea)",si:"mmol/L",us:"mg/dL",f:2.801,ex:5.1},
+      {key:"uric_acid",name:"Uric Acid",si:"μmol/L",us:"mg/dL",f:0.0168124,ex:320},
+      {key:"bilirubin",name:"Total / Direct Bilirubin",si:"μmol/L",us:"mg/dL",f:0.0584795,ex:12.0},
+      {key:"calcium",name:"Calcium",si:"mmol/L",us:"mg/dL",f:4.008,ex:2.35},
+      {key:"hemoglobin",name:"Hemoglobin",si:"g/L",us:"g/dL",f:0.1,ex:142},
+      {key:"albumin",name:"Albumin",si:"g/L",us:"g/dL",f:0.1,ex:45},
+      {key:"total_protein",name:"Total Protein",si:"g/L",us:"g/dL",f:0.1,ex:72},
+      {key:"vitamin_d",name:"Vitamin D (25-OH)",si:"nmol/L",us:"ng/mL",f:0.400641,ex:85},
+      {key:"iron",name:"Serum Iron",si:"μmol/L",us:"μg/dL",f:5.585,ex:18},
+      {key:"magnesium",name:"Magnesium",si:"mmol/L",us:"mg/dL",f:2.431,ex:0.88},
+      {key:"phosphorus",name:"Phosphorus",si:"mmol/L",us:"mg/dL",f:3.097,ex:1.15},
+      {key:"testosterone",name:"Total Testosterone",si:"nmol/L",us:"ng/dL",f:28.84,ex:18.0},
+      {key:"cortisol",name:"Cortisol",si:"nmol/L",us:"μg/dL",f:0.036245,ex:380},
+      {key:"free_t4",name:"Free T4",si:"pmol/L",us:"ng/dL",f:0.0777001,ex:16.5},
+      {key:"insulin",name:"Fasting Insulin",si:"pmol/L",us:"μIU/mL",f:0.143988,ex:42}
+    ];
+    let toSi = false;
+    const sel = document.getElementById('biomarker');
+    const valEl = document.getElementById('val');
+    const lblEl = document.getElementById('val-label');
+    const mainEl = document.getElementById('res-main');
+    const subEl = document.getElementById('res-sub');
+    const tbody = document.getElementById('ref-rows');
+
+    DATA.forEach((d, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `${d.name} (${d.si} ↔ ${d.us})`;
+      sel.appendChild(opt);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><strong>${d.name}</strong></td><td>${d.si}</td><td>${d.us}</td><td>× ${d.f}</td><td>${d.ex} ${d.si} → ${(d.ex * d.f).toFixed(2)} ${d.us}</td>`;
+      tbody.appendChild(tr);
+    });
+
+    function render() {
+      const d = DATA[Number(sel.value) || 0];
+      const v = parseFloat(valEl.value);
+      lblEl.textContent = toSi ? `Value (${d.us} — US conventional)` : `Value (${d.si} — China SI unit)`;
+      if (isNaN(v)) { mainEl.textContent = 'Enter a numeric value'; return; }
+      if (toSi) {
+        const out = v / d.f;
+        mainEl.textContent = `${v} ${d.us} = ${out.toFixed(2)} ${d.si}`;
+        subEl.textContent = `${d.name} · Formula: US ÷ ${d.f}`;
+      } else {
+        const out = v * d.f;
+        mainEl.textContent = `${v} ${d.si} = ${out.toFixed(2)} ${d.us}`;
+        subEl.textContent = `${d.name} · Formula: SI × ${d.f}`;
+      }
+    }
+    sel.addEventListener('change', () => { valEl.value = DATA[Number(sel.value)].ex; render(); });
+    valEl.addEventListener('input', render);
+    document.getElementById('swap').addEventListener('click', () => { toSi = !toSi; render(); });
+    render();
+  </script>
+</body>
+</html>
